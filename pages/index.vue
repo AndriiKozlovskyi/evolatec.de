@@ -677,7 +677,7 @@ useHead({
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://evolatec.de' },
   ],
-  link: [{ rel: 'canonical', href: 'https://evolatec.de' }, ...hreflangLinks.value],
+  link: [{ rel: 'canonical', href: 'https://evolatec.de/' }, ...hreflangLinks.value],
   script: [
     { type: 'application/ld+json', innerHTML: JSON.stringify(schemaMarkup) },
     { type: 'application/ld+json', innerHTML: JSON.stringify(howToSchema) },

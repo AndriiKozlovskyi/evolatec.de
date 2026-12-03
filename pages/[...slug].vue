@@ -5,25 +5,31 @@
 </template>
 
 <script setup>
-const { slug } = useRoute().params
+const route = useRoute()
+const { slug } = route.params
 const slugPath = slug && slug.length > 0 ? slug.join('/') : 'home'
 
-const { data: story } = await useAsyncData(`story-${slugPath}`, async () => {
+const { data: story, error } = await useAsyncData(`story-${slugPath}`, async () => {
   try {
     const { data } = await useStoryblokApi().get(`cdn/stories/${slugPath}`, {
-      version: useRoute().query._storyblok ? 'draft' : 'published',
+      version: route.query._storyblok ? 'draft' : 'published',
     })
     return data?.story ?? null
-  } catch {
-    return null
+  } catch (error) {
+    const status = error?.status ?? error?.response?.status
+    throw createError({ statusCode: Number(status) === 404 ? 404 : 502 })
   }
 })
+
+if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
+if (!story.value?.content) throw createError({ statusCode: 404, fatal: true })
 
 const augmentedBlok = computed(() => {
   if (!story.value?.content) return null
   return {
     ...story.value.content,
     _publishedAt: story.value.first_published_at || story.value.published_at,
+    _modifiedAt: story.value.published_at,
   }
 })
 </script>

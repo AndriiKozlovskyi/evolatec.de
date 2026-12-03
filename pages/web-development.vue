@@ -234,7 +234,7 @@ useHead({
     { property: 'og:description', content: 'Moderne Webseiten, Firmenhomepages und digitale Plattformen für Unternehmen.' },
     { property: 'og:type', content: 'website' },
   ],
-  link: [{ rel: 'canonical', href: 'https://evolatec.de/website-development' }, ...hreflangLinks.value],
+  link: [{ rel: 'canonical', href: 'https://evolatec.de/web-development' }, ...hreflangLinks.value],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(schemaMarkup) }],
 });
 
@@ -406,7 +406,7 @@ const features = [
 
 const relatedServices = [
   { icon: 'search_insights', title: 'SEO Optimierung', description: 'Professionelle Suchmaschinenoptimierung, die das Potenzial Ihrer neuen Website maximal ausschöpft.', price: 'ab 300 €', href: '/seo-optimieren-lassen' },
-  { icon: 'campaign', title: 'Google Ads', description: 'Mit Google Ads sofort sichtbar werden — ideal ergänzend zur organischen SEO Ihrer Website.', price: 'ab 300 €/Monat', href: '/marketing-google-ads' },
+  { icon: 'campaign', title: 'Google Ads', description: 'Mit Google Ads sofort sichtbar werden — ideal ergänzend zur organischen SEO Ihrer Website.', price: 'ab 400 €/Monat', href: '/marketing-google-ads' },
   { icon: 'brush', title: 'Branding & Corporate Design', description: 'Eine professionelle Markenidentität als Grundlage für eine überzeugende und konsistente Website.', price: 'ab 500 €', href: '/design-branding' },
 ];
 

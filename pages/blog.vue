@@ -47,19 +47,17 @@ import { breadcrumbSchema } from '~/composables/schema/service'
 
 const { hreflangLinks } = useLanguageSwitcher()
 
-const articles = ref<any[]>([])
 const storyblokApi = useStoryblokApi()
-
-try {
-  const { data } = await storyblokApi.get('cdn/stories', {
-    version: useRoute().query._storyblok ? 'draft' : 'published',
-    starts_with: 'blog',
+const version = useRoute().query._storyblok ? 'draft' : 'published'
+const { data: articles } = await useAsyncData('stories-blog-' + version, () =>
+  storyblokApi.getAll('cdn/stories', {
+    version,
+    starts_with: 'blog/',
     is_startpage: false,
-  })
-  articles.value = data?.stories ?? []
-} catch {
-  articles.value = []
-}
+    per_page: 100,
+  }),
+  { default: () => [] },
+)
 
 const schemaMarkup = buildSchema(
   organizationSchema(),

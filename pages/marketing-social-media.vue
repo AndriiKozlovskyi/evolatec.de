@@ -202,7 +202,7 @@ const schemaMarkup = buildSchema(
     description: 'Instagram, Facebook und LinkedIn Ads für mehr Reichweite, Follower und Conversions.',
     url: 'https://evolatec.de/marketing-social-media',
     serviceType: 'Social Media Marketing',
-    minPrice: 500,
+    minPrice: 300,
   }),
   breadcrumbSchema([
     { name: 'Home', url: 'https://evolatec.de' },

@@ -41,7 +41,7 @@ PRICING_MODEL: Festpreis für Websites & Design; monatlich für Marketing-Betreu
 
 LANGUAGES:
 - de (primär)
-- en (/en/)
+- en (/en)
 
 WEBSITE: https://evolatec.de
 FOUNDER: Maksym Streltsov

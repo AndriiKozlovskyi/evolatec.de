@@ -9,7 +9,6 @@
       <textarea name="message"></textarea>
       <input name="privacy" type="checkbox" />
     </form>
-    <PageLoader />
     <TopNavBar />
     <main class="pt-20">
       <NuxtPage />

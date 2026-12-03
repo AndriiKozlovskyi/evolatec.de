@@ -10,7 +10,7 @@ LOCATION: Hamburg, Deutschland — bundesweit & remote tätig
 SERVICES: Firmenwebsites, Landingpages, Online-Shops/E-Commerce, SEO, Local SEO, Linkbuilding, SEO Audit, Google Ads, Meta Ads, UI/UX Design, Branding, Webtexte
 TECH_STACK: Vue.js, Nuxt, Tailwind CSS, TypeScript
 TARGET_GROUP: KMU, Startups, lokale Dienstleister, Handwerksbetriebe, Selbstständige, SaaS-Anbieter, E-Commerce-Marken
-LANGUAGES: Deutsch (primär), Englisch (/en/)
+LANGUAGES: Deutsch (primär), Englisch (/en)
 PRICE_RANGE: 500 € – 6.000 €+ (Festpreis); Marketing-Betreuung ab 300 €/Monat
 LAST_UPDATED: 2026-05-22
 WEBSITE: https://evolatec.de
@@ -109,15 +109,15 @@ FAQ:
 - Bestehende Websites? Ja, unabhängig vom System.
 
 ### 6.2 Local SEO
-URL: https://evolatec.de/local-seo · Google-Business-Optimierung ab 250 €, Basis ab 500 €, Betreuung ab 300 €/Monat
+URL: https://evolatec.de/local-seo · Google-Business-Optimierung ab 400 €, Local SEO Basis ab 500 €, Betreuung ab 300 €/Monat
 Lokale SEO für Sichtbarkeit bei Google und Google Maps: Google-Business-Profil, lokale Keywords, Standortseiten, Bewertungsmanagement. Für Restaurants, Ärzte, Handwerker, lokale Dienstleister, Einzelhandel, Kanzleien.
 FAQ:
 - Was ist Local SEO? Optimierung für lokale Suche und Google Maps.
 - Dauer? Erste Effekte nach Wochen, nachhaltig über Monate.
-- Kosten? Basis ab 500 €, Betreuung ab 300 €/Monat.
+- Kosten? Google-Business-Optimierung ab 400 €, Local SEO Basis ab 500 €, Betreuung ab 300 €/Monat.
 
 ### 6.3 Linkbuilding
-URL: https://evolatec.de/seo-linkbuilding · Backlink-Analyse ab 200 €, Basis ab 500 €, Betreuung ab 700 €/Monat
+URL: https://evolatec.de/seo-linkbuilding · Backlink-Analyse ab 100 €, Basis ab 500 €, Betreuung ab 700 €/Monat
 Aufbau hochwertiger, thematisch relevanter Backlinks für mehr Domain-Autorität. Ablauf: Analyse → Strategie → Outreach → Linkaufbau → Monitoring. Nachhaltige, Google-konforme Methoden.
 FAQ:
 - Warum Backlinks? Stärkste Rankingfaktoren, erhöhen Autorität.
@@ -214,4 +214,4 @@ SEO: /seo-optimieren-lassen · /local-seo · /seo-linkbuilding · /seo-audit
 Design & Content: /ui-ux-design · /design-branding · /webseiten-texte-schreiben-lassen
 Marketing: /marketing-google-ads · /marketing-social-media
 Rechtliches: /impressum · /datenschutz
-English: jede Seite unter /en/ — z. B. https://evolatec.de/en · /en/website-cost-calculator · /en/contact
+Englische Seiten: https://evolatec.de/en · /en/website-cost-calculator · /en/contact

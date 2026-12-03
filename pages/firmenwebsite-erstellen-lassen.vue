@@ -4,7 +4,7 @@
     <HeroSection
       background-image="/main/firmen.webp"
       badge="Professionelle Firmenwebsite Entwicklung"
-      title="Website erstellen lassen – Professionelle Unternehmenswebsite"
+      title="Firmenwebsite erstellen lassen – Professioneller Auftritt für Unternehmen"
       description="Firmenwebsite & Unternehmenswebsite professionell erstellen lassen — moderne Webseiten für Unternehmen, Dienstleister und Marken mit Fokus auf Performance, SEO und Conversion."
       primaryCTA="Website erstellen lassen"
       secondaryCTA="Festpreise ansehen"

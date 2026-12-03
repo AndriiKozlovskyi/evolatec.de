@@ -188,21 +188,21 @@ const schemaMarkup = buildSchema(
   organizationSchema(),
   websiteSchema(),
   pageSchema({
-    url: 'https://evolatec.de/en/geo',
+    url: 'https://evolatec.de/en/ai-optimization',
     name: 'GEO Optimization: Visibility in ChatGPT, Gemini & More | EvolaTec',
     description: 'Generative Engine Optimization (GEO) for businesses. Your website visible in ChatGPT, Google Gemini, Perplexity, and more — included with every website.',
   }),
   serviceSchema({
-    id: 'https://evolatec.de/en/geo/#service',
+    id: 'https://evolatec.de/en/ai-optimization/#service',
     name: 'GEO Optimization',
     description: 'Generative Engine Optimization — visibility in ChatGPT, Google Gemini, Perplexity, and other AI search engines.',
-    url: 'https://evolatec.de/en/geo',
+    url: 'https://evolatec.de/en/ai-optimization',
     serviceType: 'Generative Engine Optimization',
     minPrice: 300,
   }),
   breadcrumbSchema([
     { name: 'Home', url: 'https://evolatec.de/en' },
-    { name: 'GEO Optimization', url: 'https://evolatec.de/en/geo' },
+    { name: 'GEO Optimization', url: 'https://evolatec.de/en/ai-optimization' },
   ]),
   faqSchema(geoFaqs),
 )
@@ -223,7 +223,7 @@ useHead({
     { property: 'og:type', content: 'website' },
   ],
   link: [
-    { rel: 'canonical', href: 'https://evolatec.de/en/geo' },
+    { rel: 'canonical', href: 'https://evolatec.de/en/ai-optimization' },
     ...hreflangLinks.value,
   ],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(schemaMarkup) }],

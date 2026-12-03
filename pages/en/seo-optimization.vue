@@ -158,7 +158,7 @@ const benefits = [
   {
     icon: 'assessment',
     title: 'Better Core Web Vitals',
-    description: 'Google directly factors Core Web Vitals into rankings. We optimise LCP, FID and CLS for top scores.',
+    description: 'Google directly factors Core Web Vitals into rankings. We optimise LCP, INP and CLS for top scores.',
     bg: 'bg-gradient-to-br from-blue-600 to-blue-800',
     image: '/web-development/seo.webp',
   },

@@ -1,11 +1,12 @@
+import { START_LOCATION } from 'vue-router'
 import type { RouterConfig } from '@nuxt/schema'
 
-export default <RouterConfig>{
-  scrollBehavior(to, _from, savedPosition) {
-    if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, behavior: 'smooth' }
-    // Return false — scroll is handled in beforeEach so it fires
-    // at navigation start, not after the page finishes loading.
-    return false
+export default {
+  scrollBehavior(to, from, savedPosition) {
+    if (from === START_LOCATION) return false
+    if (savedPosition) return { ...savedPosition, behavior: 'instant' }
+    if (to.hash) return { el: to.hash, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }
+    // Vue Router saves the outgoing position before calling scrollBehavior.
+    return to.path === from.path ? false : { top: 0, left: 0, behavior: 'instant' }
   },
-}
+} satisfies RouterConfig

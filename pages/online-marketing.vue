@@ -172,7 +172,7 @@ useHead({
     { property: 'og:description', content: 'Google Ads, Social Media Marketing und SEO für nachhaltiges digitales Wachstum.' },
     { property: 'og:type', content: 'website' },
   ],
-  link: [{ rel: 'canonical', href: 'https://evolatec.de/marketing' }, ...hreflangLinks.value],
+  link: [{ rel: 'canonical', href: 'https://evolatec.de/online-marketing' }, ...hreflangLinks.value],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(schemaMarkup) }],
 });
 

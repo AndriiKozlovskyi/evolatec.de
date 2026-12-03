@@ -7,6 +7,32 @@ NODE_VERSION = "20.19.0"
 NPM_VERSION = "10"
 NITRO_PRESET = "static"
 
+[[redirects]]
+from = "/marketing"
+to = "/online-marketing"
+status = 301
+force = true
+
+[[redirects]]
+from = "/website-development"
+to = "/web-development"
+status = 301
+
+[[redirects]]
+from = "/geo"
+to = "/ai-optimierung"
+status = 301
+
+[[redirects]]
+from = "/en/geo"
+to = "/en/ai-optimization"
+status = 301
+
+[[redirects]]
+from = "/preise"
+to = "/webseite-kosten-kalkulator"
+status = 301
+
 [[headers]]
 for = "/*.js"
 [headers.values]

@@ -64,7 +64,7 @@
       </div>
 
       <!-- Article content -->
-      <div v-html="blok.content" class="article-body"></div>
+      <div v-html="articleBody" class="article-body"></div>
 
     </div>
 
@@ -97,14 +97,13 @@
 </template>
 
 <script setup>
-const { isEnglish, hreflangLinks } = useLanguageSwitcher()
+const { isEnglish, canonicalUrl, hreflangLinks } = useLanguageSwitcher()
 const props = defineProps({ blok: Object })
 const route = useRoute()
-
-const canonicalUrl = computed(() => `https://evolatec.de${route.path}`)
+const articleBody = computed(() => (props.blok?.content ?? '').replace(/<(\/?)[Hh]1(?=[\s>])/g, '<$1h2'))
 const ogImage = computed(() => {
   const f = props.blok?.image?.filename
-  return f ? `${f}/m/1200x630/` : 'https://evolatec.de/og-default.jpg'
+  return f ? `${f}/m/1200x630/` : 'https://evolatec.de/logo.webp'
 })
 
 useHead(() => ({
@@ -120,6 +119,7 @@ useHead(() => ({
     { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:site_name', content: 'EvolaTec' },
     { property: 'article:published_time', content: props.blok?._publishedAt ?? '' },
+    { property: 'article:modified_time', content: props.blok?._modifiedAt ?? '' },
     { property: 'article:author', content: props.blok?.author ?? 'EvolaTec' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: props.blok?.title ?? 'EvolaTec Blog' },
@@ -145,6 +145,7 @@ useHead(() => ({
         logo: { '@type': 'ImageObject', url: 'https://evolatec.de/logo.webp' },
       },
       datePublished: props.blok?._publishedAt ?? '',
+      dateModified: props.blok?._modifiedAt ?? props.blok?._publishedAt ?? '',
       url: canonicalUrl.value,
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl.value },
     }),
@@ -167,13 +168,13 @@ const readTime = computed(() => {
   return Math.max(1, Math.ceil(words / 200))
 })
 
-const currentSlug = computed(() => route.path.replace(/^\//, '').replace(/\/$/, ''))
+const currentSlug = computed(() => route.path.replace(/^\//, '').replace(/\/+$/, ''))
 
 const { data: allArticles } = await useAsyncData(`more-${currentSlug.value}`, async () => {
   try {
     const { data } = await useStoryblokApi().get('cdn/stories', {
       version: route.query._storyblok ? 'draft' : 'published',
-      starts_with: 'blog',
+      starts_with: isEnglish.value ? 'en/blog/' : 'blog/',
       is_startpage: false,
       per_page: 4,
     })

@@ -2,7 +2,7 @@ const LANG_KEY = 'preferred-language'
 
 /** Strip trailing slash for map lookup (root `/` is kept as-is). */
 function norm(path: string) {
-  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path
+  return path.replace(/\/+$/, '') || '/'
 }
 
 /**
@@ -13,6 +13,12 @@ function norm(path: string) {
 const deToEn: Record<string, string> = {
   '/': '/en',
   '/blog': '/en/blog',
+  '/blog/braucht-man-llms-txt': '/en/blog/does-llms-txt-required-in-2026',
+  '/blog/geo-instead-of-seo': '/en/blog/geo-instead-of-seo',
+  '/blog/landingpage-vs-website': '/en/blog/landing-page-vs-full-website',
+  '/blog/llms-txt-in-2026': '/en/blog/llms-txt-in-2026',
+  '/blog/nuxt-vs-wordpress-2026': '/en/blog/nuxt-vs-wordpress-2026',
+  '/blog/website-erstellen-lassen-kosten-2026': '/en/blog/website-costs-2026',
   '/firmenwebsite': '/en/business-website',
   '/firmenwebsite-erstellen-lassen': '/en/business-website-design',
   '/landingpage-erstellen-lassen': '/en/landing-page-design',
@@ -45,53 +51,39 @@ const enToDe: Record<string, string> = Object.entries(deToEn).reduce(
 export function useLanguageSwitcher() {
   const route = useRoute()
 
-  const isEnglish = computed(() => route.path.startsWith('/en'))
+  const isEnglish = computed(() => /^\/en(?:\/|$)/.test(route.path))
   const currentLang = computed(() => (isEnglish.value ? 'en' : 'de'))
 
   const deHref = computed(() => {
     const p = norm(route.path)
-    if (p.startsWith('/en/blog/')) return p.replace('/en/blog/', '/blog/')
-    return isEnglish.value ? (enToDe[p] ?? '/') : p
+    return isEnglish.value ? (enToDe[p] ?? (p.startsWith('/en/blog/') ? '/blog' : '/')) : p
   })
 
   const enHref = computed(() => {
     const p = norm(route.path)
-    if (p.startsWith('/blog/')) return p.replace('/blog/', '/en/blog/')
-    return isEnglish.value ? p : (deToEn[p] ?? '/en')
+    return isEnglish.value ? p : (deToEn[p] ?? (p.startsWith('/blog/') ? '/en/blog' : '/en'))
   })
 
   /** The canonical URL of the current page on evolatec.de */
   const canonicalUrl = computed(() => `https://evolatec.de${norm(route.path)}`)
 
   /** hreflang link tags for useHead — add to every page */
-  const hreflangLinks = computed(() => [
-    { rel: 'alternate', hreflang: 'de', href: `https://evolatec.de${deHref.value}` },
-    { rel: 'alternate', hreflang: 'en', href: `https://evolatec.de${enHref.value}` },
-    { rel: 'alternate', hreflang: 'x-default', href: `https://evolatec.de${deHref.value}` },
-  ])
+  const hreflangLinks = computed(() => {
+    const path = norm(route.path)
+    const de = isEnglish.value ? enToDe[path] : path
+    const en = isEnglish.value ? path : deToEn[path]
+    if (!de || !en) return []
+    return [
+      { rel: 'alternate', hreflang: 'de', href: `https://evolatec.de${de}` },
+      { rel: 'alternate', hreflang: 'en', href: `https://evolatec.de${en}` },
+      { rel: 'alternate', hreflang: 'x-default', href: `https://evolatec.de${de}` },
+    ]
+  })
 
   /** Call on language link click to persist the user's choice */
   function savePreference(lang: 'de' | 'en') {
     if (import.meta.client) localStorage.setItem(LANG_KEY, lang)
   }
 
-  /**
-   * Call once on mount (homepage only).
-   * If the user has a saved preference that differs from the current language,
-   * redirect them to the equivalent page in their preferred language.
-   */
-  function redirectToPreferred() {
-    if (!import.meta.client) return
-    const saved = localStorage.getItem(LANG_KEY) as 'de' | 'en' | null
-    if (!saved) return
-    if (saved === 'en' && !isEnglish.value) {
-      const target = deToEn[norm(route.path)] ?? '/en'
-      navigateTo(target)
-    } else if (saved === 'de' && isEnglish.value) {
-      const target = enToDe[norm(route.path)] ?? '/'
-      navigateTo(target)
-    }
-  }
-
-  return { currentLang, isEnglish, deHref, enHref, canonicalUrl, hreflangLinks, savePreference, redirectToPreferred }
+  return { currentLang, isEnglish, deHref, enHref, canonicalUrl, hreflangLinks, savePreference }
 }

@@ -1,3 +1,6 @@
+import { join } from 'node:path'
+import { writeSitemaps } from './scripts/write-sitemaps'
+
 export default defineNuxtConfig({
   extends: ['./packages/ui'],
 
@@ -70,7 +73,14 @@ export default defineNuxtConfig({
     prerender: {
       autoSubfolderIndex: false,
       failOnError: false,
-      routes: ['/blog-sitemap.xml'],
+    },
+  },
+
+  hooks: {
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('prerender:done', ({ prerenderedRoutes }) =>
+        writeSitemaps(nitro.options.output.publicDir, join(nitro.options.rootDir, 'public'), prerenderedRoutes),
+      )
     },
   },
 
@@ -136,13 +146,8 @@ export default defineNuxtConfig({
 
         {
           rel: 'icon',
-          type: 'image/webp',
-          href: '/logo.webp?v=1',
-        },
-
-        {
-          rel: 'shortcut icon',
-          href: '/logo.webp?v=1',
+          sizes: 'any',
+          href: '/favicon.ico',
         },
 
         {
