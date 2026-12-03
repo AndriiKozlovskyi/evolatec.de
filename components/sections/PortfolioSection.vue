@@ -1,5 +1,5 @@
 <template>
-  <section data-nav-icon="collections" class="py-section-padding">
+  <section data-nav-icon="collections" class="py-section-padding bg-surface-container-low">
     <div class="max-w-container-max mx-auto px-gutter">
       <!-- Header -->
       <div class="text-center mb-stack-lg max-w-2xl mx-auto">
@@ -21,7 +21,7 @@
           <template #action>
             <a class="mt-4 inline-flex items-center text-white font-bold group" href="#">
               Details ansehen
-              <span class="material-symbols-outlined ml-2 transition-transform group-hover:translate-x-2">arrow_forward</span>
+              <span translate="no" class="notranslate material-symbols-outlined ml-2 transition-transform group-hover:translate-x-2">arrow_forward</span>
             </a>
           </template>
         </PortfolioCard>
