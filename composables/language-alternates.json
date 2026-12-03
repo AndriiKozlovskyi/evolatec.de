@@ -1,0 +1,23 @@
+{
+  "/": { "de": "/", "en": "/en" },
+  "/audyt-seo": { "de": "/seo-audit", "en": "/en/seo-audit" },
+  "/blog": { "de": "/blog", "en": "/en/blog" },
+  "/branding": { "de": "/design-branding", "en": "/en/design-branding" },
+  "/copywriting": { "de": "/webseiten-texte-schreiben-lassen", "en": "/en/website-copywriting" },
+  "/google-ads": { "de": "/marketing-google-ads", "en": "/en/google-ads-management" },
+  "/kalkulator-kosztow": { "de": "/webseite-kosten-kalkulator", "en": "/en/website-cost-calculator" },
+  "/kontakt": { "de": "/kontakt", "en": "/en/contact" },
+  "/landing-page": { "de": "/landingpage-erstellen-lassen", "en": "/en/landing-page-design" },
+  "/link-building": { "de": "/seo-linkbuilding", "en": "/en/seo-link-building" },
+  "/lokalne-seo": { "de": "/local-seo", "en": "/en/local-seo" },
+  "/marketing-online": { "de": "/online-marketing", "en": "/en/online-marketing" },
+  "/optymalizacja-ai": { "de": "/ai-optimierung", "en": "/en/ai-optimization" },
+  "/optymalizacja-seo": { "de": "/seo-optimieren-lassen", "en": "/en/seo-optimization" },
+  "/projektowanie-stron": { "de": "/webdesign", "en": "/en/web-design" },
+  "/seo": { "de": "/seo", "en": "/en/seo" },
+  "/sklep-internetowy": { "de": "/online-shop-erstellen-lassen", "en": "/en/online-shop-development" },
+  "/social-media": { "de": "/marketing-social-media", "en": "/en/social-media-marketing" },
+  "/strona-internetowa": { "de": "/firmenwebsite", "en": "/en/business-website" },
+  "/stworz-strone-firmowa": { "de": "/firmenwebsite-erstellen-lassen", "en": "/en/business-website-design" },
+  "/ui-ux-design": { "de": "/ui-ux-design", "en": "/en/ui-ux-design" }
+}

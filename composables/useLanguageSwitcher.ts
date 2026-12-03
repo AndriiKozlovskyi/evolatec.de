@@ -1,3 +1,9 @@
+import languageAlternates from './language-alternates.json'
+
+const polishByGermanPath = new Map(
+  Object.entries(languageAlternates).map(([pl, { de, en }]) => [de, { pl, en }]),
+)
+
 const LANG_KEY = 'preferred-language'
 
 /** Strip trailing slash for map lookup (root `/` is kept as-is). */
@@ -73,7 +79,9 @@ export function useLanguageSwitcher() {
     const de = isEnglish.value ? enToDe[path] : path
     const en = isEnglish.value ? path : deToEn[path]
     if (!de || !en) return []
+    const polish = polishByGermanPath.get(de)
     return [
+      ...(polish?.en === en ? [{ rel: 'alternate', hreflang: 'pl', href: `https://evolatec.pl${polish.pl}` }] : []),
       { rel: 'alternate', hreflang: 'de', href: `https://evolatec.de${de}` },
       { rel: 'alternate', hreflang: 'en', href: `https://evolatec.de${en}` },
       { rel: 'alternate', hreflang: 'x-default', href: `https://evolatec.de${de}` },
