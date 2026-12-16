@@ -59,9 +59,7 @@
             <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
               EvolaTec unterstützt Unternehmen bei der Entwicklung moderner Marketingkonzepte, digitaler Wachstumsstrategien und skalierbarer Systeme.
             </p>
-            <a href="/kontakt">
-              <BaseButton variant="primary" size="lg">Beratung anfragen</BaseButton>
-            </a>
+            <BaseButton to="/kontakt" variant="primary" size="lg">Beratung anfragen</BaseButton>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

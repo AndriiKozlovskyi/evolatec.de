@@ -106,12 +106,8 @@
           EvolaTec develops social media campaigns that create visibility, win customers and help businesses grow.
         </p>
         <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4 pt-6">
-          <NuxtLink to="/en/contact" class="w-full sm:w-auto">
-            <BaseButton variant="secondary" size="lg" class="w-full sm:w-auto">Start Social Media</BaseButton>
-          </NuxtLink>
-          <NuxtLink to="/en/website-cost-calculator" class="w-full sm:w-auto">
-            <BaseButton variant="outline" size="lg" class="w-full sm:w-auto !border-white/40 !text-white hover:!bg-white/10">View Pricing</BaseButton>
-          </NuxtLink>
+          <BaseButton to="/en/contact" class="w-full sm:w-auto" variant="secondary" size="lg">Start Social Media</BaseButton>
+          <BaseButton to="/en/website-cost-calculator" class="w-full sm:w-auto !border-white/40 !text-white hover:!bg-white/10" variant="outline" size="lg">View Pricing</BaseButton>
         </div>
       </div>
     </section>

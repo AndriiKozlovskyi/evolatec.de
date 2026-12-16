@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-surface-container-low border-t border-outline-variant/30 py-section-padding">
+  <footer class="bg-surface-container-low border-t border-outline-variant/30 py-section-padding max-md:pb-[calc(7rem+env(safe-area-inset-bottom))]">
     <div class="max-w-container-max mx-auto px-gutter">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-stack-lg">
 
@@ -26,7 +26,7 @@
             </a>
             <p class="inline-flex items-center gap-2 text-sm text-on-surface-variant">
               <span translate="no" class="notranslate material-symbols-outlined text-base">location_on</span>
-              Hamburg, Deutschland
+              {{ isEnglish ? 'Hamburg, Germany' : 'Hamburg, Deutschland' }}
             </p>
           </div>
 
@@ -53,7 +53,7 @@
           <nav
             v-for="group in serviceGroups"
             :key="group.title"
-            class="flex flex-col gap-2"
+            class="flex flex-col gap-0.5 lg:gap-2"
             :aria-label="group.title"
           >
             <component
@@ -66,20 +66,20 @@
               v-for="item in group.links"
               :key="item.href"
               :href="item.href"
-              class="text-on-surface-variant hover:text-primary transition-colors text-sm leading-snug"
+              class="py-1.5 lg:py-0 text-on-surface-variant hover:text-primary transition-colors text-sm leading-snug"
             >
               {{ item.label }}
             </a>
           </nav>
 
           <!-- Company -->
-          <nav class="flex flex-col gap-2" :aria-label="isEnglish ? 'Company' : 'Unternehmen'">
+          <nav class="flex flex-col gap-0.5 lg:gap-2" :aria-label="isEnglish ? 'Company' : 'Unternehmen'">
             <span class="font-bold text-primary mb-2 text-sm">{{ isEnglish ? 'Company' : 'Unternehmen' }}</span>
             <a
               v-for="link in companyLinks"
               :key="link.href"
               :href="link.href"
-              class="text-on-surface-variant hover:text-primary transition-colors text-sm leading-snug"
+              class="py-1.5 lg:py-0 text-on-surface-variant hover:text-primary transition-colors text-sm leading-snug"
             >
               {{ link.label }}
             </a>
@@ -98,7 +98,7 @@
             v-for="legal in legalLinks"
             :key="legal.href"
             :href="legal.href"
-            class="text-xs text-on-surface-variant hover:text-primary transition-colors"
+            class="py-1.5 lg:py-0 text-xs text-on-surface-variant hover:text-primary transition-colors"
           >
             {{ legal.label }}
           </a>
@@ -119,7 +119,7 @@ const serviceGroups = computed(() => {
   return [
     {
       title: 'Website',
-      href: en ? '/en/business-website' : '/firmenwebsite',
+      href: en ? '/en/business-website-design' : '/firmenwebsite-erstellen-lassen',
       links: [
         { label: en ? 'Business Website'  : 'Firmenwebsite erstellen', href: en ? '/en/business-website-design' : '/firmenwebsite-erstellen-lassen' },
         { label: en ? 'Landing Page'      : 'Landingpage erstellen',   href: en ? '/en/landing-page-design'     : '/landingpage-erstellen-lassen' },

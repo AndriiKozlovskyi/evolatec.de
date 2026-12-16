@@ -82,11 +82,9 @@
                     {{ feat }}
                   </li>
                 </ul>
-                <NuxtLink to="/en/contact" class="block">
-                  <BaseButton :variant="pkg.popular ? 'primary' : 'outline'" size="md" class="w-full">
-                    Request Quote
-                  </BaseButton>
-                </NuxtLink>
+                <BaseButton to="/en/contact" class="w-full" :variant="pkg.popular ? 'primary' : 'outline'" size="md">
+                  Request Quote
+                </BaseButton>
               </div>
             </div>
           </div>
@@ -226,12 +224,10 @@
                     </p>
                     <p class="text-xs text-white/70 mt-2">{{ priceNote }}</p>
                   </div>
-                  <NuxtLink to="/en/contact" class="w-full sm:w-auto">
-                    <BaseButton variant="secondary" size="md" class="w-full sm:w-auto">
-                      Request Quote
-                      <span translate="no" class="notranslate material-symbols-outlined text-base">arrow_forward</span>
-                    </BaseButton>
-                  </NuxtLink>
+                  <BaseButton to="/en/contact" class="w-full sm:w-auto" variant="secondary" size="md">
+                    Request Quote
+                    <span translate="no" class="notranslate material-symbols-outlined text-base">arrow_forward</span>
+                  </BaseButton>
                 </div>
               </div>
             </div>
@@ -293,12 +289,10 @@
         <p class="text-sm sm:text-base text-on-surface-variant mb-6 max-w-xl mx-auto">
           Free initial consultation — we help you find the right package.
         </p>
-        <NuxtLink to="/en/contact" class="inline-block">
-          <BaseButton variant="primary" size="lg">
-            <span translate="no" class="notranslate material-symbols-outlined text-lg">event</span>
-            Book Appointment
-          </BaseButton>
-        </NuxtLink>
+        <BaseButton to="/en/contact" variant="primary" size="lg">
+          <span translate="no" class="notranslate material-symbols-outlined text-lg">event</span>
+          Book Appointment
+        </BaseButton>
       </div>
     </section>
   </div>

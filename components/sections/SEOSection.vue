@@ -6,7 +6,9 @@
         <div class="space-y-stack-md">
           <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black leading-tight">{{ title }}</h2>
           <p class="text-body-lg opacity-90 leading-relaxed mb-8">
-            Unsere Landingpages sind technisch optimiert: schnelle Ladezeiten, mobile Optimierung, strukturierte Daten und moderne SEO-Standards.
+            {{ isEnglish
+              ? 'Our landing pages are technically optimised: fast loading times, mobile optimisation, structured data and modern SEO standards.'
+              : 'Unsere Landingpages sind technisch optimiert: schnelle Ladezeiten, mobile Optimierung, strukturierte Daten und moderne SEO-Standards.' }}
           </p>
 
           <div class="space-y-4">
@@ -16,16 +18,14 @@
             </div>
           </div>
 
-          <a href="/kontakt" class="inline-block mt-8">
-            <BaseButton variant="secondary" size="md">Mehr über SEO erfahren</BaseButton>
-          </a>
+          <BaseButton :to="isEnglish ? '/en/contact' : '/kontakt'" class="mt-8" variant="secondary" size="md">{{ isEnglish ? 'Learn more about SEO' : 'Mehr über SEO erfahren' }}</BaseButton>
         </div>
 
         <!-- Image illustration -->
         <div class="hidden md:flex justify-center items-center">
           <NuxtImg
             src="/seo/section.webp"
-            alt="SEO Optimierung"
+            :alt="isEnglish ? 'SEO optimisation' : 'SEO Optimierung'"
             class="w-full rounded-2xl object-cover"
             width="640"
             height="427"
@@ -43,4 +43,6 @@ defineProps<{
   title: string;
   features: string[];
 }>();
+
+const { isEnglish } = useLanguageSwitcher();
 </script>

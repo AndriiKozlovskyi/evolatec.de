@@ -192,7 +192,6 @@ const schemaMarkup = buildSchema(
   }),
   breadcrumbSchema([
     { name: 'Home', url: 'https://evolatec.de' },
-    { name: 'Firmenwebsite', url: 'https://evolatec.de/firmenwebsite' },
     { name: 'Online-Shop erstellen lassen', url: 'https://evolatec.de/online-shop-erstellen-lassen' },
   ]),
   faqSchema(faqs),

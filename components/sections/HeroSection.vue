@@ -36,20 +36,23 @@
 
         <!-- CTAs -->
         <div class="flex flex-col sm:flex-row gap-3 mb-14">
-          <a href="/kontakt" class="w-full sm:w-auto">
-            <BaseButton variant="secondary" size="md" class="w-full sm:w-auto">{{ primaryCTA }}</BaseButton>
-          </a>
-          <a href="/webseite-kosten-kalkulator" class="w-full sm:w-auto">
-            <BaseButton variant="outline" size="md" class="w-full sm:w-auto !border-white/30 !text-white hover:!bg-white/10">
-              {{ secondaryCTA }}
-            </BaseButton>
-          </a>
+          <!-- Mobile: smaller type + optional short label so long CTAs stay on one line -->
+          <BaseButton :to="isEnglish ? '/en/contact' : '/kontakt'" class="w-full sm:w-auto max-sm:px-5 max-sm:text-sm max-sm:tracking-normal" variant="secondary" size="md">
+            <template v-if="primaryCTAShort">
+              <span class="sm:hidden whitespace-nowrap">{{ primaryCTAShort }}</span>
+              <span class="hidden sm:inline">{{ primaryCTA }}</span>
+            </template>
+            <template v-else>{{ primaryCTA }}</template>
+          </BaseButton>
+          <BaseButton :to="isEnglish ? '/en/website-cost-calculator' : '/webseite-kosten-kalkulator'" class="w-full sm:w-auto max-sm:px-5 max-sm:text-sm max-sm:tracking-normal !border-white/30 !text-white hover:!bg-white/10" variant="outline" size="md">
+            {{ secondaryCTA }}
+          </BaseButton>
         </div>
 
         <!-- Stats strip -->
         <div class="relative pt-8">
           <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-violet-400/35 via-white/10 to-transparent"></div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 items-center text-center">
+          <div class="grid grid-cols-2 sm:grid-cols-4 items-start text-center">
             <div
               v-for="(stat, i) in stats"
               :key="stat.label"
@@ -74,6 +77,8 @@
 </template>
 
 <script setup lang="ts">
+const { isEnglish } = useLanguageSwitcher();
+
 withDefaults(
   defineProps<{
     backgroundImage?: string;
@@ -81,6 +86,8 @@ withDefaults(
     title: string;
     description: string;
     primaryCTA: string;
+    /** Optional shorter label shown below the sm breakpoint */
+    primaryCTAShort?: string;
     secondaryCTA: string;
     stats: Array<{ value: string; label: string; icon: string }>;
   }>(),

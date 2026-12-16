@@ -25,7 +25,6 @@ const deToEn: Record<string, string> = {
   '/blog/llms-txt-in-2026': '/en/blog/llms-txt-in-2026',
   '/blog/nuxt-vs-wordpress-2026': '/en/blog/nuxt-vs-wordpress-2026',
   '/blog/website-erstellen-lassen-kosten-2026': '/en/blog/website-costs-2026',
-  '/firmenwebsite': '/en/business-website',
   '/firmenwebsite-erstellen-lassen': '/en/business-website-design',
   '/landingpage-erstellen-lassen': '/en/landing-page-design',
   '/online-shop-erstellen-lassen': '/en/online-shop-development',

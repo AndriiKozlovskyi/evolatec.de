@@ -36,9 +36,7 @@
           </li>
         </ul>
 
-        <a :href="ctaHref">
-          <BaseButton variant="secondary" size="lg">{{ ctaText }}</BaseButton>
-        </a>
+        <BaseButton :to="ctaHref ?? (isEnglish ? '/en/contact' : '/kontakt')" variant="secondary" size="lg">{{ ctaText }}</BaseButton>
       </div>
     </div>
   </section>
@@ -57,7 +55,9 @@ withDefaults(
   }>(),
   {
     badgeClass: 'text-blue-400',
-    ctaHref: '/kontakt',
+    ctaHref: undefined,
   }
 );
+
+const { isEnglish } = useLanguageSwitcher();
 </script>

@@ -7,6 +7,7 @@
       title="Professionelle Website erstellen lassen für Unternehmen"
       description="Moderne Firmenwebsites, Landingpages und Online Shops, die Kunden gewinnen und Ihr Unternehmen wachsen lassen. SEO- & GEO-optimiert, schnell und konversionsstark."
       primaryCTA="Kostenloses Angebot erhalten"
+      primaryCTAShort="Kostenloses Angebot"
       secondaryCTA="Preise ansehen"
       :stats="heroStats"
     />
@@ -455,9 +456,7 @@
         </div>
 
         <div class="text-center">
-          <a href="/webseite-kosten-kalkulator" class="inline-block">
-            <BaseButton variant="primary" size="lg">Alle Preise ansehen</BaseButton>
-          </a>
+          <BaseButton to="/webseite-kosten-kalkulator" variant="primary" size="lg">Alle Preise ansehen</BaseButton>
         </div>
       </div>
     </section>
@@ -528,15 +527,9 @@
             </p>
 
             <div class="pt-6 md:pt-8 flex flex-col sm:flex-wrap sm:flex-row gap-3 sm:gap-4">
-              <a href="/firmenwebsite-erstellen-lassen" class="inline-block w-full sm:w-auto">
-                <BaseButton variant="primary" size="md" class="w-full sm:w-auto">Firmenwebsite</BaseButton>
-              </a>
-              <a href="/landingpage-erstellen-lassen" class="inline-block w-full sm:w-auto">
-                <BaseButton variant="outline" size="md" class="w-full sm:w-auto">Landingpage</BaseButton>
-              </a>
-              <a href="/online-shop-erstellen-lassen" class="inline-block w-full sm:w-auto">
-                <BaseButton variant="outline" size="md" class="w-full sm:w-auto">Online Shop</BaseButton>
-              </a>
+              <BaseButton to="/firmenwebsite-erstellen-lassen" class="w-full sm:w-auto" variant="primary" size="md">Firmenwebsite</BaseButton>
+              <BaseButton to="/landingpage-erstellen-lassen" class="w-full sm:w-auto" variant="outline" size="md">Landingpage</BaseButton>
+              <BaseButton to="/online-shop-erstellen-lassen" class="w-full sm:w-auto" variant="outline" size="md">Online Shop</BaseButton>
             </div>
           </div>
 
@@ -687,7 +680,7 @@ useHead({
 const heroStats = [
   { value: 'ab 3 Tagen', label: 'Lieferzeit', icon: 'flash_on' },
   { value: '100%', label: 'SEO & GEO-ready', icon: 'search_check' },
-  { value: 'Alle', label: 'Responsive Design', icon: 'smartphone' },
+  { value: 'Alle', label: 'Responsive', icon: 'smartphone' },
   { value: 'Transparent', label: 'Preise', icon: 'verified' },
 ];
 

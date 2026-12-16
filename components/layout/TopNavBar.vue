@@ -75,7 +75,7 @@
       <button
         @click="mobileMenuOpen = !mobileMenuOpen"
         class="md:hidden p-2 text-on-surface hover:text-primary transition-colors h-12 w-12 flex items-center justify-center"
-        :aria-label="mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'"
+        :aria-label="isEnglish ? (mobileMenuOpen ? 'Close menu' : 'Open menu') : (mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen')"
         :aria-expanded="mobileMenuOpen"
         aria-controls="mobile-menu"
       >
@@ -116,9 +116,7 @@
       </div>
 
       <!-- Desktop CTA -->
-      <a :href="isEnglish ? '/en/contact' : '/kontakt'" class="hidden sm:inline-block">
-        <BaseButton variant="primary" size="sm">{{ isEnglish ? 'Contact' : 'Anfragen' }}</BaseButton>
-      </a>
+      <BaseButton :to="isEnglish ? '/en/contact' : '/kontakt'" class="hidden sm:inline-flex" variant="primary" size="sm">{{ isEnglish ? 'Contact' : 'Anfragen' }}</BaseButton>
     </div>
     </div>
 
@@ -152,7 +150,9 @@
               <button
                 @click="toggleMobileSubmenu(link.id)"
                 class="px-4 py-3 touch-target flex-shrink-0"
-                :aria-label="`${link.label} Untermenü ${expandedMenus.includes(link.id) ? 'schließen' : 'öffnen'}`"
+                :aria-label="isEnglish
+                  ? `${expandedMenus.includes(link.id) ? 'Close' : 'Open'} ${link.label} submenu`
+                  : `${link.label} Untermenü ${expandedMenus.includes(link.id) ? 'schließen' : 'öffnen'}`"
               >
                 <span
                   translate="no" class="notranslate material-symbols-outlined text-lg transition-transform duration-300"
@@ -219,12 +219,10 @@
 
           <!-- CTA Button -->
           <div>
-            <a :href="isEnglish ? '/en/contact' : '/kontakt'" @click="mobileMenuOpen = false" class="block">
-              <BaseButton variant="primary" size="lg" class="w-full">
-                <span translate="no" class="notranslate material-symbols-outlined text-lg">rocket_launch</span>
-                {{ isEnglish ? 'Contact us' : 'Projekt anfragen' }}
-              </BaseButton>
-            </a>
+            <BaseButton :to="isEnglish ? '/en/contact' : '/kontakt'" @click="mobileMenuOpen = false" class="w-full" variant="primary" size="lg">
+              <span translate="no" class="notranslate material-symbols-outlined text-lg">rocket_launch</span>
+              {{ isEnglish ? 'Contact us' : 'Projekt anfragen' }}
+            </BaseButton>
           </div>
         </div>
       </div>
@@ -275,7 +273,7 @@ function buildNavLinks(en: boolean) {
     {
       id: 2,
       label: 'Website',
-      href: en ? '/en/business-website' : '/firmenwebsite',
+      href: en ? '/en/business-website-design' : '/firmenwebsite-erstellen-lassen',
       isActive: true,
       icon: 'language',
       submenu: [

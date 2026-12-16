@@ -132,12 +132,8 @@
           EvolaTec entwickelt Social Media Kampagnen, die sichtbar machen, Kunden gewinnen und Unternehmen wachsen lassen.
         </p>
         <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4 pt-6">
-          <a href="/kontakt" class="w-full sm:w-auto">
-            <BaseButton variant="secondary" size="lg" class="w-full sm:w-auto">Social Media starten</BaseButton>
-          </a>
-          <a href="/webseite-kosten-kalkulator" class="w-full sm:w-auto">
-            <BaseButton variant="outline" size="lg" class="w-full sm:w-auto !border-white/40 !text-white hover:!bg-white/10">Alle Preise ansehen</BaseButton>
-          </a>
+          <BaseButton to="/kontakt" class="w-full sm:w-auto" variant="secondary" size="lg">Social Media starten</BaseButton>
+          <BaseButton to="/webseite-kosten-kalkulator" class="w-full sm:w-auto !border-white/40 !text-white hover:!bg-white/10" variant="outline" size="lg">Alle Preise ansehen</BaseButton>
         </div>
       </div>
     </section>

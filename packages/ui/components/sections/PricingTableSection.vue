@@ -26,9 +26,7 @@
       </div>
 
       <div v-if="ctaLabel && ctaHref" class="text-center mt-10">
-        <a :href="ctaHref">
-          <BaseButton variant="outline" size="md">{{ ctaLabel }}</BaseButton>
-        </a>
+        <BaseButton :to="ctaHref" variant="outline" size="md">{{ ctaLabel }}</BaseButton>
       </div>
     </div>
   </section>

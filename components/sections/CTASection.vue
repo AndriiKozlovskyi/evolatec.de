@@ -12,12 +12,8 @@
         <p class="text-base sm:text-lg md:text-headline-md opacity-90 max-w-2xl mx-auto leading-relaxed">{{ description }}</p>
 
         <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-6 md:pt-8">
-          <a :href="primaryHref" class="w-full sm:w-auto">
-            <BaseButton variant="secondary" size="lg" class="w-full sm:w-auto">{{ primaryCta }}</BaseButton>
-          </a>
-          <a :href="secondaryHref" class="w-full sm:w-auto">
-            <BaseButton variant="outline" size="lg" class="w-full sm:w-auto !border-white/30 !text-white hover:!bg-white/10">{{ secondaryCta }}</BaseButton>
-          </a>
+          <BaseButton :to="primaryHref ?? (isEnglish ? '/en/contact' : '/kontakt')" class="w-full sm:w-auto" variant="secondary" size="lg">{{ primaryCta }}</BaseButton>
+          <BaseButton :to="secondaryHref ?? (isEnglish ? '/en/website-cost-calculator' : '/webseite-kosten-kalkulator')" class="w-full sm:w-auto !border-white/30 !text-white hover:!bg-white/10" variant="outline" size="lg">{{ secondaryCta }}</BaseButton>
         </div>
       </div>
     </div>
@@ -33,8 +29,10 @@ withDefaults(defineProps<{
   primaryHref?: string;
   secondaryHref?: string;
 }>(), {
-  primaryHref: '/kontakt',
-  secondaryHref: '/webseite-kosten-kalkulator',
+  primaryHref: undefined,
+  secondaryHref: undefined,
 });
+
+const { isEnglish } = useLanguageSwitcher();
 </script>
 

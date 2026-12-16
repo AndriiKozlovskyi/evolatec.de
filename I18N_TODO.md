@@ -40,7 +40,6 @@ Nuxt auto-routes them to `/en/<filename>`.
 | `pages/online-marketing.vue` | `/online-marketing` | `pages/en/online-marketing.vue` | `/en/online-marketing` |
 | `pages/marketing-google-ads.vue` | `/marketing-google-ads` | `pages/en/google-ads-management.vue` | `/en/google-ads-management` |
 | `pages/marketing-social-media.vue` | `/marketing-social-media` | `pages/en/social-media-marketing.vue` | `/en/social-media-marketing` |
-| `pages/preise.vue` | `/preise` | `pages/en/pricing.vue` | `/en/pricing` |
 | `pages/webseite-kosten-kalkulator.vue` | `/webseite-kosten-kalkulator` | `pages/en/website-cost-calculator.vue` | `/en/website-cost-calculator` |
 | `pages/kontakt.vue` | `/kontakt` | `pages/en/contact.vue` | `/en/contact` |
 | `pages/datenschutz.vue` | `/datenschutz` | `pages/en/privacy-policy.vue` | `/en/privacy-policy` |
@@ -146,10 +145,6 @@ Nuxt auto-routes them to `/en/<filename>`.
 ---
 
 ### Step 4 — Utility pages
-
-- [ ] **`pages/en/pricing.vue`** (`/en/pricing`)
-  - Source: `pages/preise.vue`
-  - Key terms: "web design pricing", "website development cost"
 
 - [ ] **`pages/en/website-cost-calculator.vue`** (`/en/website-cost-calculator`)
   - Source: `pages/webseite-kosten-kalkulator.vue`

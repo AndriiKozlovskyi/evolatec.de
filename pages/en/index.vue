@@ -347,9 +347,7 @@
         </div>
 
         <div class="text-center">
-          <a href="/en/website-cost-calculator" class="inline-block">
-            <BaseButton variant="primary" size="lg">View All Prices</BaseButton>
-          </a>
+          <BaseButton to="/en/website-cost-calculator" variant="primary" size="lg">View All Prices</BaseButton>
         </div>
       </div>
     </section>
@@ -401,15 +399,9 @@
             </p>
 
             <div class="pt-6 md:pt-8 flex flex-col sm:flex-wrap sm:flex-row gap-3 sm:gap-4">
-              <a href="/en/business-website-design" class="inline-block w-full sm:w-auto">
-                <BaseButton variant="primary" size="md" class="w-full sm:w-auto">Business Website</BaseButton>
-              </a>
-              <a href="/en/landing-page-design" class="inline-block w-full sm:w-auto">
-                <BaseButton variant="outline" size="md" class="w-full sm:w-auto">Landing Page</BaseButton>
-              </a>
-              <a href="/en/online-shop-development" class="inline-block w-full sm:w-auto">
-                <BaseButton variant="outline" size="md" class="w-full sm:w-auto">Online Shop</BaseButton>
-              </a>
+              <BaseButton to="/en/business-website-design" class="w-full sm:w-auto" variant="primary" size="md">Business Website</BaseButton>
+              <BaseButton to="/en/landing-page-design" class="w-full sm:w-auto" variant="outline" size="md">Landing Page</BaseButton>
+              <BaseButton to="/en/online-shop-development" class="w-full sm:w-auto" variant="outline" size="md">Online Shop</BaseButton>
             </div>
           </div>
 
@@ -624,7 +616,7 @@ useHead({
 const heroStats = [
   { value: 'from 3 Days', label: 'Delivery Time', icon: 'flash_on' },
   { value: '100%', label: 'SEO & GEO-ready', icon: 'search_check' },
-  { value: 'All Devices', label: 'Responsive Design', icon: 'smartphone' },
+  { value: 'All Devices', label: 'Responsive', icon: 'smartphone' },
   { value: 'Transparent', label: 'Pricing', icon: 'verified' },
 ]
 

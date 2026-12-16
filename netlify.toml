@@ -33,6 +33,26 @@ from = "/preise"
 to = "/webseite-kosten-kalkulator"
 status = 301
 
+# /firmenwebsite duplicated /firmenwebsite-erstellen-lassen (same search intent)
+[[redirects]]
+from = "/firmenwebsite"
+to = "/firmenwebsite-erstellen-lassen"
+status = 301
+force = true
+
+[[redirects]]
+from = "/en/business-website"
+to = "/en/business-website-design"
+status = 301
+force = true
+
+# /en/pricing duplicated the cost calculator (all prices are there)
+[[redirects]]
+from = "/en/pricing"
+to = "/en/website-cost-calculator"
+status = 301
+force = true
+
 [[headers]]
 for = "/*.js"
 [headers.values]

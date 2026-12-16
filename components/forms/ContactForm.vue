@@ -23,7 +23,7 @@
           type="text"
           required
           autocomplete="name"
-          placeholder="Ihr Name"
+          :placeholder="t.namePlaceholder"
           :class="inputClass('name')"
           @input="clearError('name')"
         />
@@ -43,7 +43,7 @@
           required
           autocomplete="email"
           inputmode="email"
-          placeholder="ihre.email@beispiel.de"
+          :placeholder="t.emailPlaceholder"
           :class="inputClass('email')"
           @input="clearError('email')"
         />
@@ -56,7 +56,7 @@
 
     <!-- Service Selection -->
     <div>
-      <label for="service" class="block text-sm font-bold text-on-surface mb-1.5">Was interessiert Sie? *</label>
+      <label for="service" class="block text-sm font-bold text-on-surface mb-1.5">{{ t.serviceLabel }} *</label>
       <select
         id="service"
         name="service"
@@ -65,13 +65,9 @@
         :class="[inputClass('service'), 'bg-white']"
         @change="clearError('service')"
       >
-        <option value="">-- Bitte wählen --</option>
-        <option value="landingpage">Landingpage</option>
-        <option value="firmenwebsite">Firmenwebsite</option>
-        <option value="online-shop">Online Shop</option>
-        <option value="seo">SEO Optimierung</option>
-        <option value="google-ads">Google Ads</option>
-        <option value="beratung">Kostenlose Beratung</option>
+        <option value="">{{ t.choose }}</option>
+        <!-- values stay German so Netlify submissions look the same in both languages -->
+        <option v-for="opt in t.services" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
       </select>
       <p v-if="fieldErrors.service" role="alert" class="mt-1.5 text-xs text-red-600 flex items-center gap-1">
         <span translate="no" class="notranslate material-symbols-outlined text-sm leading-none">error</span>
@@ -82,13 +78,13 @@
     <!-- Message (optional) -->
     <div>
       <label for="message" class="block text-sm font-bold text-on-surface mb-1.5">
-        Nachricht <span class="font-normal text-on-surface-variant">(optional)</span>
+        {{ t.messageLabel }} <span class="font-normal text-on-surface-variant">(optional)</span>
       </label>
       <textarea
         id="message"
         name="message"
         v-model="form.message"
-        placeholder="Erzählen Sie uns kurz von Ihrem Projekt..."
+        :placeholder="t.messagePlaceholder"
         rows="4"
         class="w-full px-4 py-2.5 rounded-lg border border-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-on-surface placeholder:text-on-surface-variant resize-none text-base"
       ></textarea>
@@ -116,8 +112,8 @@
           @change="clearError('privacy')"
         />
         <label for="privacy" class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-          Ich akzeptiere die
-          <a href="/datenschutz" class="text-primary font-semibold hover:underline">Datenschutzerklärung</a>. *
+          {{ t.privacyBefore }}
+          <a :href="isEnglish ? '/en/privacy-policy' : '/datenschutz'" class="text-primary font-semibold hover:underline">{{ t.privacyLink }}</a>. *
         </label>
       </div>
       <p v-if="fieldErrors.privacy" role="alert" class="mt-1.5 text-xs text-red-600 flex items-center gap-1">
@@ -134,9 +130,9 @@
     >
       <span translate="no" class="notranslate material-symbols-outlined text-primary text-lg flex-shrink-0 mt-0.5">cookie</span>
       <p class="text-xs text-on-surface-variant leading-relaxed">
-        Bitte legen Sie zunächst Ihre
-        <button type="button" @click.stop="focusBanner" class="text-primary font-semibold underline underline-offset-2">Cookie-Einstellungen</button>
-        fest, bevor Sie das Formular absenden.
+        {{ t.consentBefore }}
+        <button type="button" @click.stop="focusBanner" class="text-primary font-semibold underline underline-offset-2">{{ t.consentLink }}</button>
+        {{ t.consentAfter }}
       </p>
     </div>
 
@@ -148,7 +144,7 @@
       type="submit"
       :disabled="isSubmitting || !isFormFillable"
     >
-      {{ isSubmitting ? 'Wird gesendet…' : 'Anfrage senden' }}
+      {{ isSubmitting ? t.sending : t.submit }}
     </BaseButton>
 
     <!-- Success Message -->
@@ -158,7 +154,7 @@
       class="p-3 bg-green-50 border border-green-200 rounded-lg text-green-800 flex items-start gap-2 text-sm"
     >
       <span translate="no" class="notranslate material-symbols-outlined text-lg flex-shrink-0">check_circle</span>
-      <span>Vielen Dank! Wir melden uns innerhalb von 24 Stunden.</span>
+      <span>{{ t.success }}</span>
     </div>
 
     <!-- Error Message -->
@@ -175,6 +171,73 @@
 
 <script setup lang="ts">
 const { hasConsented, focusBanner } = useCookieConsent();
+const { isEnglish } = useLanguageSwitcher();
+
+const TEXT = {
+  de: {
+    namePlaceholder: 'Ihr Name',
+    emailPlaceholder: 'ihre.email@beispiel.de',
+    serviceLabel: 'Was interessiert Sie?',
+    choose: '-- Bitte wählen --',
+    services: [
+      { value: 'landingpage', label: 'Landingpage' },
+      { value: 'firmenwebsite', label: 'Firmenwebsite' },
+      { value: 'online-shop', label: 'Online Shop' },
+      { value: 'seo', label: 'SEO Optimierung' },
+      { value: 'google-ads', label: 'Google Ads' },
+      { value: 'beratung', label: 'Kostenlose Beratung' },
+    ],
+    messageLabel: 'Nachricht',
+    messagePlaceholder: 'Erzählen Sie uns kurz von Ihrem Projekt...',
+    privacyBefore: 'Ich akzeptiere die',
+    privacyLink: 'Datenschutzerklärung',
+    consentBefore: 'Bitte legen Sie zunächst Ihre',
+    consentLink: 'Cookie-Einstellungen',
+    consentAfter: 'fest, bevor Sie das Formular absenden.',
+    submit: 'Anfrage senden',
+    sending: 'Wird gesendet…',
+    success: 'Vielen Dank! Wir melden uns innerhalb von 24 Stunden.',
+    errNameRequired: 'Bitte geben Sie Ihren Namen ein.',
+    errNameShort: 'Der Name muss mindestens 2 Zeichen lang sein.',
+    errEmailRequired: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
+    errEmailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+    errService: 'Bitte wählen Sie ein Thema aus.',
+    errPrivacy: 'Bitte akzeptieren Sie die Datenschutzerklärung.',
+    errSubmit: 'Etwas ist schiefgelaufen. Bitte erneut versuchen oder direkt schreiben.',
+  },
+  en: {
+    namePlaceholder: 'Your name',
+    emailPlaceholder: 'your.email@example.com',
+    serviceLabel: 'What are you interested in?',
+    choose: '-- Please select --',
+    services: [
+      { value: 'landingpage', label: 'Landing Page' },
+      { value: 'firmenwebsite', label: 'Business Website' },
+      { value: 'online-shop', label: 'Online Shop' },
+      { value: 'seo', label: 'SEO Optimization' },
+      { value: 'google-ads', label: 'Google Ads' },
+      { value: 'beratung', label: 'Free Consultation' },
+    ],
+    messageLabel: 'Message',
+    messagePlaceholder: 'Tell us briefly about your project...',
+    privacyBefore: 'I accept the',
+    privacyLink: 'Privacy Policy',
+    consentBefore: 'Please set your',
+    consentLink: 'cookie preferences',
+    consentAfter: 'before submitting the form.',
+    submit: 'Send Enquiry',
+    sending: 'Sending…',
+    success: "Thank you! We'll get back to you within 24 hours.",
+    errNameRequired: 'Please enter your name.',
+    errNameShort: 'Your name must be at least 2 characters long.',
+    errEmailRequired: 'Please enter your email address.',
+    errEmailInvalid: 'Please enter a valid email address.',
+    errService: 'Please choose a topic.',
+    errPrivacy: 'Please accept the Privacy Policy.',
+    errSubmit: 'Something went wrong. Please try again or email us directly.',
+  },
+};
+const t = computed(() => (isEnglish.value ? TEXT.en : TEXT.de));
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -217,23 +280,23 @@ function validate(): boolean {
   const errors: Record<string, string> = {};
 
   if (!form.value.name.trim()) {
-    errors.name = 'Bitte geben Sie Ihren Namen ein.';
+    errors.name = t.value.errNameRequired;
   } else if (form.value.name.trim().length < 2) {
-    errors.name = 'Der Name muss mindestens 2 Zeichen lang sein.';
+    errors.name = t.value.errNameShort;
   }
 
   if (!form.value.email.trim()) {
-    errors.email = 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
+    errors.email = t.value.errEmailRequired;
   } else if (!EMAIL_RE.test(form.value.email.trim())) {
-    errors.email = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+    errors.email = t.value.errEmailInvalid;
   }
 
   if (!form.value.service) {
-    errors.service = 'Bitte wählen Sie ein Thema aus.';
+    errors.service = t.value.errService;
   }
 
   if (!form.value.privacy) {
-    errors.privacy = 'Bitte akzeptieren Sie die Datenschutzerklärung.';
+    errors.privacy = t.value.errPrivacy;
   }
 
   fieldErrors.value = errors;
@@ -272,7 +335,7 @@ const handleSubmit = async () => {
     setTimeout(() => { submitSuccess.value = false; }, 6000);
   } catch {
     submitError.value = true;
-    errorMessage.value = 'Etwas ist schiefgelaufen. Bitte erneut versuchen oder direkt schreiben.';
+    errorMessage.value = t.value.errSubmit;
   } finally {
     isSubmitting.value = false;
   }

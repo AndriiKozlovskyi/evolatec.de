@@ -284,7 +284,7 @@ const websiteServices = [
     iconBg: 'bg-cyan-100',
     iconColor: 'text-cyan-600',
     borderColor: 'border-cyan-500',
-    href: '/en/pricing',
+    href: '/en/website-cost-calculator',
   },
 ];
 
@@ -308,7 +308,7 @@ const internalLinks = [
     description: 'Modern online shops and professional e-commerce platforms.',
   },
   {
-    to: '/en/pricing',
+    to: '/en/website-cost-calculator',
     icon: 'payments',
     title: 'Website Pricing & Costs',
     description: 'Transparent pricing for professional business websites and web development.',

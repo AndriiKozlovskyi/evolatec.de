@@ -82,11 +82,9 @@
                     {{ feat }}
                   </li>
                 </ul>
-                <a href="/kontakt" class="block">
-                  <BaseButton :variant="pkg.popular ? 'primary' : 'outline'" size="md" class="w-full">
-                    Angebot anfordern
-                  </BaseButton>
-                </a>
+                <BaseButton to="/kontakt" class="w-full" :variant="pkg.popular ? 'primary' : 'outline'" size="md">
+                  Angebot anfordern
+                </BaseButton>
               </div>
             </div>
           </div>
@@ -228,12 +226,10 @@
                     </p>
                     <p class="text-xs text-white/70 mt-2">{{ priceNote }}</p>
                   </div>
-                  <a href="/kontakt" class="w-full sm:w-auto">
-                    <BaseButton variant="secondary" size="md" class="w-full sm:w-auto">
-                      Angebot anfordern
-                      <span translate="no" class="notranslate material-symbols-outlined text-base">arrow_forward</span>
-                    </BaseButton>
-                  </a>
+                  <BaseButton to="/kontakt" class="w-full sm:w-auto" variant="secondary" size="md">
+                    Angebot anfordern
+                    <span translate="no" class="notranslate material-symbols-outlined text-base">arrow_forward</span>
+                  </BaseButton>
                 </div>
               </div>
             </div>
@@ -301,12 +297,10 @@
         <p class="text-sm sm:text-base text-on-surface-variant mb-6 max-w-xl mx-auto">
           Kostenlose Erstberatung — wir helfen Ihnen, das passende Paket für Website, SEO, Marketing oder Design zu finden.
         </p>
-        <a href="/kontakt" class="inline-block">
-          <BaseButton variant="primary" size="lg">
-            <span translate="no" class="notranslate material-symbols-outlined text-lg">event</span>
-            Termin buchen
-          </BaseButton>
-        </a>
+        <BaseButton to="/kontakt" variant="primary" size="lg">
+          <span translate="no" class="notranslate material-symbols-outlined text-lg">event</span>
+          Termin buchen
+        </BaseButton>
       </div>
     </section>
   </div>

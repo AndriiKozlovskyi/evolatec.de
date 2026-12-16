@@ -40,15 +40,14 @@
         </li>
       </ul>
 
-      <a href="/kontakt" class="block w-full mt-auto">
-        <BaseButton
-          :variant="isHighlighted ? 'secondary' : 'outline'"
-          size="md"
-          class="w-full"
-        >
-          {{ buttonText }}
-        </BaseButton>
-      </a>
+      <BaseButton
+        :to="isEnglish ? '/en/contact' : '/kontakt'"
+        :variant="isHighlighted ? 'secondary' : 'outline'"
+        size="md"
+        class="w-full mt-auto"
+      >
+        {{ buttonText ?? (isEnglish ? 'Send Enquiry' : 'Anfrage stellen') }}
+      </BaseButton>
     </div>
   </div>
 </template>
@@ -63,15 +62,19 @@ const props = withDefaults(
     isHighlighted?: boolean;
   }>(),
   {
-    buttonText: 'Anfrage stellen',
+    buttonText: undefined,
     isHighlighted: false,
   }
 );
 
+const { isEnglish } = useLanguageSwitcher();
+
 const priceNote = computed(() => {
   const p = props.price.toLowerCase();
-  const isEn = /from\s*€|custom/.test(p);
+  // Use the page language, not the price text ("Included" matched no English pattern)
+  const isEn = isEnglish.value;
   if (/individuell|auf anfrage|custom|on request/.test(p)) return isEn ? 'on request' : 'auf Anfrage';
+  if (/inklusive|included/.test(p)) return isEn ? 'no extra charge' : 'ohne Aufpreis';
   if (/monat|month|\/mo/.test(p)) return isEn ? 'monthly, excl. VAT' : 'monatlich, zzgl. MwSt.';
   if (/stunde|hour/.test(p)) return isEn ? 'per hour, excl. VAT' : 'pro Stunde, zzgl. MwSt.';
   return isEn ? 'one-off, excl. VAT' : 'einmalig, zzgl. MwSt.';

@@ -52,9 +52,7 @@
             <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
               EvolaTec supports businesses in developing modern marketing concepts, digital growth strategies and scalable systems.
             </p>
-            <a href="/en/contact">
-              <BaseButton variant="primary" size="lg">Request Consulting</BaseButton>
-            </a>
+            <BaseButton to="/en/contact" variant="primary" size="lg">Request Consulting</BaseButton>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

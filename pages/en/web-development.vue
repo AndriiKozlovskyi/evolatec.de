@@ -269,7 +269,7 @@ const developmentServices = [
     iconBg: 'bg-cyan-100',
     iconColor: 'text-cyan-600',
     borderColor: 'border-cyan-500',
-    href: '/en/pricing',
+    href: '/en/website-cost-calculator',
   },
 ];
 
