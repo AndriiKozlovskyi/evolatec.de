@@ -59,10 +59,9 @@
         <h2 class="legal-h2">Vertreten durch</h2>
         <p class="legal-p">Maksym Streltsov, als Inhaber des Einzelunternehmens EvolaTec.</p>
 
-        <h2 class="legal-h2">Umsatzsteuer-Identifikationsnummer</h2>
+        <h2 class="legal-h2">Wirtschafts-Identifikationsnummer</h2>
         <p class="legal-p">
-          Eine Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz wird derzeit beantragt
-          und an dieser Stelle ergänzt, sobald sie vorliegt.
+          Wirtschafts-Identifikationsnummer gemäß § 139c AO: DE466709818-00001
         </p>
 
         <h2 class="legal-h2">Verbraucherstreitbeilegung</h2>

@@ -59,10 +59,10 @@
         <h2 class="legal-h2">Represented by</h2>
         <p class="legal-p">Maksym Streltsov, as owner of the sole proprietorship EvolaTec.</p>
 
-        <h2 class="legal-h2">VAT Identification Number</h2>
+        <h2 class="legal-h2">Business Identification Number</h2>
         <p class="legal-p">
-          A VAT identification number pursuant to § 27a of the German Value Added Tax Act is currently
-          being applied for and will be added here as soon as it is available.
+          Business identification number (Wirtschafts-Identifikationsnummer) pursuant to § 139c of the
+          German Fiscal Code (AO): DE466709818-00001
         </p>
 
         <h2 class="legal-h2">Consumer Dispute Resolution</h2>
